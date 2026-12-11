@@ -1,0 +1,77 @@
+#!/bin/bash
+# vpn-profil : fichiers de REPLI des profils du plugin « VPN » d'Escouade (sans trousseau système) + état des tunnels.
+# Un profil se crée dans Escouade (Plugins › VPN) ; sans trousseau, Escouade ne garde pas ses secrets : le plugin les lit ici.
+# Le <nom> est celui du profil Escouade (en minuscules).
+# Les identifiants sont demandés SANS être affichés et ne passent jamais par une ligne de commande (lisible par tous).
+#
+#   vpn-profil <nom> <fichier.ovpn>     crée ou remplace les fichiers de repli du profil <nom>
+#   vpn-profil --liste                  liste les fichiers de repli
+#   vpn-profil --supprimer <nom>        supprime les fichiers de repli d'un profil
+#   vpn-profil --scripts                montre le script run.sh de chaque tunnel (à donner à l'agent)
+#   vpn-profil --arreter [nom]          coupe le tunnel d'un profil, ou de tous sans argument
+set -eu
+umask 077
+BASE="${ESCOUADE_HOME:-$HOME/.escouade}/plugin-temp/ai.honore.vpn/profils"
+
+usage() { sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-2}"; }
+valid() { case "$1" in ''|*[!A-Za-z0-9_-]*) echo "Nom invalide : lettres, chiffres, _ et - seulement." >&2; exit 2;; esac; }
+
+case "${1:-}" in
+  -h|--help|'') usage 0 ;;
+  --liste)
+    [ -d "$BASE" ] || { echo "Aucun profil."; exit 0; }
+    found=0
+    for d in "$BASE"/*/; do
+      [ -d "$d" ] || continue; found=1
+      n=$(basename "$d")
+      o="sans .ovpn"; [ -s "$d/client.ovpn" ] && o="ovpn ok"
+      i="sans identifiants"; [ -s "$d/identifiants" ] && i="identifiants ok"
+      echo "$n  ($o, $i)"
+    done
+    [ "$found" = 1 ] || echo "Aucun profil." ;;
+  --scripts)
+    root="${ESCOUADE_HOME:-$HOME/.escouade}/plugin-temp/ai.honore.vpn"
+    found=0
+    for f in "$root"/tunnels/*/run.sh; do
+      [ -f "$f" ] || continue; found=1
+      st=$(cat "$(dirname "$f")/state" 2>/dev/null || echo "inconnu")
+      echo "sh $f <commande>    (état : ${st%% *})"
+    done
+    [ "$found" = 1 ] || echo "Aucun script : aucun tunnel n'a encore été monté." ;;
+  --arreter)
+    root="${ESCOUADE_HOME:-$HOME/.escouade}/plugin-temp/ai.honore.vpn"
+    want="${2:-}"; [ -z "$want" ] || valid "$want"
+    n=0
+    for st in "$root"/tunnels/*/state; do
+      [ -f "$st" ] || continue
+      d=$(dirname "$st"); id=$(basename "$d")
+      [ -z "$want" ] || [ "$id" = "$want" ] || continue
+      read -r word pid < "$st" || true
+      [ "$word" = "up" ] && [ -n "${pid:-}" ] || continue
+      # On ne coupe QUE si le numéro est bien celui d'un openvpn (un numéro réutilisé par un autre programme est épargné).
+      if [ "$(cat "/proc/$pid/comm" 2>/dev/null)" = openvpn ]; then
+        kill -TERM "$pid" && { echo "Tunnel « $id » coupé (processus $pid)."; n=$((n+1)); }
+      else
+        echo "Tunnel « $id » : n'est plus en marche (état périmé)."
+      fi
+    done
+    [ "$n" -gt 0 ] || echo "Aucun tunnel à couper." ;;
+  --supprimer)
+    n="${2:-}"; valid "$n"
+    [ -d "$BASE/$n" ] || { echo "Profil « $n » introuvable." >&2; exit 1; }
+    rm -rf -- "${BASE:?}/$n"; echo "Profil « $n » supprimé." ;;
+  -*) usage ;;
+  *)
+    n="$1"; src="${2:-}"; valid "$n"; n=$(printf %s "$n" | tr "A-Z" "a-z")
+    [ -n "$src" ] && [ -f "$src" ] || { echo "Indique le fichier .ovpn : vpn-profil $n <fichier.ovpn>" >&2; exit 2; }
+    grep -q '^[[:space:]]*remote[[:space:]]' "$src" || { echo "« $src » ne ressemble pas à un fichier .ovpn (pas de ligne « remote »)." >&2; exit 2; }
+    mkdir -p "$BASE/$n"; chmod 700 "$BASE" "$BASE/$n"
+    cp -- "$src" "$BASE/$n/client.ovpn"; chmod 600 "$BASE/$n/client.ovpn"
+    printf 'Identifiant : '; IFS= read -r login
+    printf 'Mot de passe (non affiché) : '; IFS= read -rs pass || true; echo
+    printf 'Graine TOTP base32, Entrée si aucune (non affichée) : '; IFS= read -rs seed || true; echo
+    [ -n "$login" ] && [ -n "$pass" ] || { echo "Identifiant et mot de passe sont obligatoires." >&2; exit 1; }
+    printf '%s\n%s\n%s\n' "$login" "$pass" "$seed" > "$BASE/$n/identifiants"; chmod 600 "$BASE/$n/identifiants"
+    echo "Profil « $n » enregistré dans $BASE/$n (droits 600)."
+    echo "Active-le dans le .escouade.yml du projet :  plugins: { ai.honore.vpn: { enabled: true, profile: \"$n\" } }" ;;
+esac

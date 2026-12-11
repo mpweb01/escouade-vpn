@@ -1,0 +1,23 @@
+[package]
+name = "escouade-plugin-vpn"
+version = "0.2.8"
+edition = "2021"
+license = "MIT"
+publish = false
+
+# `cdylib` est le module qu'Escouade lance ; `rlib` laisse nos tests atteindre la crate.
+[lib]
+name = "plugin"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+escouade-plugin-kit = "0.1.4"
+serde_json = "1"
+parking_lot = "0.12"
+
+# Seulement pour `cargo test`, sur la machine : le module n'a pas de tokio.
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
+tokio = { version = "1", features = ["io-util", "rt"] }
+
+# Le plugin est autonome : un dépôt qui contient plusieurs plugins n'en fait pas un membre d'un espace de travail.
+[workspace]

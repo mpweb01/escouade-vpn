@@ -1,0 +1,161 @@
+{
+  "$schema": "https://escouade.dev/schemas/plugin-1.json",
+  "id": "ai.honore.vpn",
+  "name": "VPN",
+  "version": "0.2.8",
+  "description": {
+    "fr": "Connecte les agents d'un projet à un VPN OpenVPN, sans root et sans toucher au reste de la machine : le tunnel vit dans un espace réseau réservé au projet.",
+    "en": "Connects a project's agents to an OpenVPN VPN, without root and without touching the rest of the machine: the tunnel lives in a network namespace reserved for the project."
+  },
+  "author": {
+    "name": "MPWeb"
+  },
+  "repository": "https://github.com/mpweb01/escouade-vpn",
+  "license": "MIT",
+  "icon": "store/icon.png",
+  "store": {
+    "categories": [
+      "network"
+    ],
+    "keywords": [
+      "vpn",
+      "openvpn",
+      "tunnel",
+      "totp",
+      "network",
+      "namespace",
+      "réseau"
+    ],
+    "docs": "docs/"
+  },
+  "escouade": {
+    "api": "1",
+    "min": "2.2.5"
+  },
+  "run": {
+    "wasm": "Cargo.toml"
+  },
+  "activation": [
+    "event:agent.created"
+  ],
+  "permissions": {
+    "events": [
+      "agent.created",
+      "agent.status",
+      "agent.stopped",
+      "project.closed",
+      "app.started",
+      "turn.ended"
+    ],
+    "secrets": [
+      "profile:vpn"
+    ],
+    "files": [
+      {
+        "root": "temp",
+        "access": "write"
+      }
+    ],
+    "commands": [
+      "unshare -Urn openvpn --config {path:temp} --script-security 1 --auth-user-pass {path:temp} --auth-nocache --writepid {path:temp} --verb 3",
+      "slirp4netns --configure --mtu=65520 --disable-host-loopback {pid} tap0"
+    ]
+  },
+  "limits": {
+    "turnSeconds": 10,
+    "processes": 8,
+    "reason": {
+      "fr": "Deux programmes par tunnel (openvpn et slirp4netns), un tunnel par profil VPN : huit programmes permettent quatre VPN en parallèle.",
+      "en": "Two programs a tunnel (openvpn and slirp4netns), one tunnel per VPN profile: eight programs allow four VPNs at once."
+    }
+  },
+  "contributes": {
+    "profiles": [
+      {
+        "id": "vpn",
+        "title": {
+          "fr": "Profil VPN",
+          "en": "VPN profile"
+        },
+        "nameField": "name",
+        "fields": [
+          {
+            "key": "name",
+            "type": "string",
+            "title": {
+              "fr": "Nom du profil",
+              "en": "Profile name"
+            }
+          },
+          {
+            "key": "login",
+            "type": "string",
+            "title": {
+              "fr": "Identifiant",
+              "en": "Login"
+            }
+          },
+          {
+            "key": "password",
+            "secret": true,
+            "title": {
+              "fr": "Mot de passe",
+              "en": "Password"
+            }
+          },
+          {
+            "key": "totp",
+            "secret": true,
+            "title": {
+              "fr": "Graine TOTP (facultative)",
+              "en": "TOTP seed (optional)"
+            },
+            "description": {
+              "fr": "La clé secrète en base32 du code à usage unique, si ton VPN le demande après le mot de passe (dans KeePassXC : TOTP › Paramètres). Laisse vide sinon.",
+              "en": "The base32 secret key of the one-time code, if your VPN asks for it after the password (in KeePassXC: TOTP › Settings). Leave empty otherwise."
+            }
+          },
+          {
+            "key": "ovpn",
+            "secret": true,
+            "multiline": true,
+            "import": [
+              ".ovpn",
+              ".conf"
+            ],
+            "title": {
+              "fr": "Configuration OpenVPN (.ovpn)",
+              "en": "OpenVPN configuration (.ovpn)"
+            },
+            "description": {
+              "fr": "Le contenu du fichier .ovpn de ton VPN : colle-le, ou importe le fichier.",
+              "en": "The content of your VPN's .ovpn file: paste it, or import the file."
+            }
+          }
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "key": "profile",
+        "type": "profile",
+        "of": "vpn",
+        "scope": "project",
+        "title": {
+          "fr": "Profil VPN du projet",
+          "en": "The project's VPN profile"
+        }
+      },
+      {
+        "key": "idle_minutes",
+        "type": "number",
+        "scope": "project",
+        "default": 15,
+        "title": {
+          "fr": "Couper le VPN après … minutes sans agent actif (0 = jamais)",
+          "en": "Cut the VPN after … minutes with no active agent (0 = never)"
+        }
+      }
+    ]
+  }
+}
