@@ -32,7 +32,7 @@ Testé sous WSL (Ubuntu 24.04) avec Escouade 2.2.x : ping et SSH vers un serveur
 ## Ce qu'il faut
 
 - Linux ou WSL. Pas macOS ni Windows natif (il faut les espaces réseau d'utilisateur de Linux).
-- **Escouade ≥ 2.2.5** (profils, jokers de commandes, limite de programmes) ; **2.2.28 conseillée sans trousseau système** (WSL).
+- **Escouade ≥ 2.2.6** (profils, jokers de commandes, limite de programmes, dossier de données réservé à ton compte) ; **2.2.28 conseillée sans trousseau système** (WSL).
 - Une fois : `sudo apt install openvpn slirp4netns`.
 - Le fichier `.ovpn` de ton VPN, ton identifiant et, si ton VPN le demande, la graine TOTP (la clé secrète en base32, par exemple celle de KeePassXC).
 
@@ -120,7 +120,7 @@ Détails : [docs/fr/03-permissions.md](docs/fr/03-permissions.md).
 ## Limites connues
 
 - Un tunnel qui tombe de lui-même n'est pas remonté en boucle (le code TOTP ne vaut que 30 s) : il remonte à la prochaine commande passée par `run.sh`.
-- Escouade ≥ 2.2.5.
+- Escouade ≥ 2.2.6.
 - Pas transparent : seules les commandes passées par `run.sh` utilisent le VPN. Un préfixe de lancement d'agent a été refusé par l'auteur d'Escouade (voir [#41](https://github.com/guillaume-gagnaire/escouade/issues/41)).
 - Le piège SSH ci-dessus : le corriger demanderait l'outil `uidmap`, installé avec des droits root.
 

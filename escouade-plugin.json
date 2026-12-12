@@ -2,7 +2,7 @@
   "$schema": "https://escouade.dev/schemas/plugin-1.json",
   "id": "ai.honore.vpn",
   "name": "VPN",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": {
     "fr": "Connecte les agents d'un projet à un VPN OpenVPN, sans root et sans toucher au reste de la machine : le tunnel vit dans un espace réseau réservé au projet.",
     "en": "Connects a project's agents to an OpenVPN VPN, without root and without touching the rest of the machine: the tunnel lives in a network namespace reserved for the project."
@@ -30,7 +30,7 @@
   },
   "escouade": {
     "api": "1",
-    "min": "2.2.5"
+    "min": "2.2.6"
   },
   "run": {
     "wasm": "Cargo.toml"

@@ -15,4 +15,4 @@ escouade-plugin test . --wasm packs/ai.honore.vpn-<version>.wasm
 
 The bench also plays profiles, multi-line secrets, jokers and the program limit. "In development › Load a folder" reads the module in `packs/`, copying nothing.
 
-Known limits (0.2.3): a tunnel that drops by itself is not remounted in a loop (the TOTP lasts 30 s; it comes back at the next `run.sh` command, and a mount failure is never retried alone); Escouade ≥ 2.2.5; the VPN is not transparent (only commands passed through `run.sh` use it, see Escouade issue #41); the SSH pitfall (the user is "root" inside the namespace).
+Known limits (0.2.3): a tunnel that drops by itself is not remounted in a loop (the TOTP lasts 30 s; it comes back at the next `run.sh` command, and a mount failure is never retried alone); Escouade ≥ 2.2.6; the VPN is not transparent (only commands passed through `run.sh` use it, see Escouade issue #41); the SSH pitfall (the user is "root" inside the namespace).

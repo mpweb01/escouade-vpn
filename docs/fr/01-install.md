@@ -12,9 +12,9 @@ C'est la seule commande qui demande `sudo`, et une seule fois. Le plugin n'insta
 
 Vérifier : `openvpn --version` et `slirp4netns --version` répondent.
 
-## 2. Escouade 2.2.5 ou plus
+## 2. Escouade 2.2.6 ou plus
 
-Le plugin utilise les **profils** d'Escouade, les jokers de commandes et la limite de programmes, apparus dans la 2.2.5. Sur une version plus ancienne, il refuse de démarrer avec un message clair.
+Le plugin utilise les **profils** d'Escouade, les jokers de commandes et la limite de programmes, apparus dans la 2.2.5, et demande la 2.2.6 : c’est à partir d’elle que le dossier de données d’Escouade n’est lisible que par toi. Sur une version plus ancienne, il refuse de démarrer avec un message clair.
 
 ## 3. Charger le plugin
 
@@ -44,7 +44,7 @@ Page du plugin › onglet **Réglages** › **Ajouter un profil…**. Un profil,
 
 Les secrets vont dans le trousseau du système. **Sans trousseau (WSL)**, le formulaire affiche sous chaque secret « Pas de trousseau système sur ce poste : le secret n'a pas été gardé », avec le bouton **« Garder dans un fichier lisible de toi seul »** (Escouade ≥ 2.2.28) : clique-le sous chaque secret, puis **Enregistrer**. Les secrets vont dans `~/.escouade/plugin-secrets.json` (droits 600) ; Réglages › Plugins les montre et les retire, et supprimer le profil les efface.
 
-### Escouade 2.2.5 à 2.2.27 sans trousseau : les fichiers de repli
+### Escouade 2.2.6 à 2.2.27 sans trousseau : les fichiers de repli
 
 Ces versions ne proposaient pas ce bouton dans le formulaire d'un profil (corrigé en 2.2.28, issue #37). Le plugin lit alors ce qu'Escouade n'a pas gardé dans des fichiers en droits 600, que tu crées avec :
 

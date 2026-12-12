@@ -23,9 +23,9 @@ Your password, TOTP seed and `.ovpn` configuration are secrets of a profile, kep
 
 ## OpenVPN's warning about the credentials file
 
-OpenVPN logs "WARNING: file '…/auth' is group or others accessible": Escouade does not let a plugin choose the mode of a file it writes. The file still stays out of reach of the machine's other accounts: the plugin's temporary folder (`~/.escouade/plugin-temp/ai.honore.vpn/`) is created by Escouade in mode 700, and nobody but you can enter it. It is emptied as soon as the tunnel is up.
+OpenVPN logs "WARNING: file '…/auth' is group or others accessible": Escouade does not let a plugin choose the mode of a file it writes. The file still stays out of reach of the machine's other accounts: it sits under Escouade's data folder (`~/.escouade`), which Escouade sets to mode 700 since 2.2.6 (the plugin's minimum version): nobody but you can enter it. It is emptied as soon as the tunnel is up.
 
-## Fallback files (Escouade 2.2.5 to 2.2.27)
+## Fallback files (Escouade 2.2.6 to 2.2.27)
 
 Without a keychain and before 2.2.28, a profile's secrets are read from `~/.escouade/plugin-temp/ai.honore.vpn/profils/<name>/` (mode 600, folder 700), created by `vpn-profil`. They stay in clear on disk, readable by your user and so by the agents running as it: deny reading them in the agent's permission rules if you want to avoid that.
 

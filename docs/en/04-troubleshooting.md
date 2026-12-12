@@ -12,7 +12,7 @@ The plugin's journal is on its page, **Journal** tab (or in Settings › Plugins
 | `identifiant, mot de passe ou code TOTP refusé par le serveur` | Check all three; if only the TOTP fails, the machine's clock is off (`date` must be exact) |
 | `la graine TOTP n'est pas du base32` | Paste the secret key (A-Z and 2-7), not the 6-digit code |
 | `délai dépassé` | The VPN server is unreachable: try the same `.ovpn` by hand |
-| `this Escouade (…) does not serve …` | Escouade too old: the plugin needs 2.2.5 |
+| `this Escouade (…) does not serve …` | Escouade too old: the plugin needs 2.2.6 |
 | A project has no VPN | It has no profile chosen (Settings › Projects › *project* › Plugins) |
 | `stopped: aucun agent actif depuis N min` | The automatic cut happened: the next `run.sh` asks for a remount and waits (up to 90 s). To never cut, set the delay to 0 |
 | `failed: …` | Mount failure (credentials refused…): never retried in a loop; fix the cause, then create an agent or run `bin/vpn-profil --arreter <profile>` |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.9 — 2026-12-12
+
+- **Escouade ≥ 2.2.6 requise** : la 2.2.6 réserve le dossier de données d'Escouade à ton compte. Sur la 2.2.5, un autre compte de la machine pouvait lire le mot de passe pendant le montage du tunnel (60 s au plus). La phrase de la documentation sur ces droits est corrigée. Merci pour le retour.
+
 ## 0.2.8 — 2026-12-11
 
 - Première soumission au store d'Escouade : dépôt public sur GitHub, icône, catégories et mots-clés, documentation à jour pour Escouade 2.2.28 (secrets de profil gardés sans trousseau).

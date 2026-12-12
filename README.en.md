@@ -9,7 +9,7 @@ For you if an agent must reach servers behind a VPN (SSH, HTTP, database…) and
 ## What it needs
 
 - Linux or WSL (Windows). Not macOS: it needs Linux user network namespaces.
-- Escouade 2.2.5 or later; 2.2.28 recommended without a system keychain (WSL).
+- Escouade 2.2.6 or later; 2.2.28 recommended without a system keychain (WSL).
 - Once, the command `sudo apt install openvpn slirp4netns` (or your distribution's equivalent).
 - Your VPN's `.ovpn` file and your login (and, if your VPN asks for it, the TOTP seed).
 

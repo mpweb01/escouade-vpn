@@ -28,9 +28,9 @@ Le journal du plugin dit « a reçu le secret `password` du profil `ia` », jama
 
 ## L'avertissement d'OpenVPN sur le fichier d'identifiants
 
-OpenVPN écrit dans le journal « WARNING: file '…/auth' is group or others accessible » : Escouade ne laisse pas un plugin choisir les droits d'un fichier qu'il écrit. Ce fichier reste pourtant inaccessible aux autres comptes de la machine : le dossier temporaire du plugin (`~/.escouade/plugin-temp/ai.honore.vpn/`) est créé par Escouade en droits 700, et personne d'autre que toi ne peut y entrer. Il est vidé dès que le tunnel est monté.
+OpenVPN écrit dans le journal « WARNING: file '…/auth' is group or others accessible » : Escouade ne laisse pas un plugin choisir les droits d'un fichier qu'il écrit. Ce fichier reste pourtant inaccessible aux autres comptes de la machine : il est sous le dossier de données d'Escouade (`~/.escouade`), qu'Escouade met en droits 700 depuis la 2.2.6 (la version minimale du plugin) : personne d'autre que toi ne peut y entrer. Il est vidé dès que le tunnel est monté.
 
-## Les fichiers de repli (Escouade 2.2.5 à 2.2.27)
+## Les fichiers de repli (Escouade 2.2.6 à 2.2.27)
 
 Sans trousseau et avant la 2.2.28, les secrets d'un profil sont lus dans `~/.escouade/plugin-temp/ai.honore.vpn/profils/<nom>/` (droits 600, dossier en 700), créés par `vpn-profil`. Ils restent en clair sur le disque, lisibles par ton utilisateur et donc par les agents qui tournent sous lui : interdis-en la lecture dans les règles de permission de l'agent si tu veux l'éviter.
 

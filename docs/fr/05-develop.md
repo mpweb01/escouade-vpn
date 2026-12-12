@@ -36,6 +36,6 @@ Le banc d'Escouade joue aussi les profils, les secrets multi-lignes, les jokers 
 ## Limites connues (0.2.0)
 
 - Un tunnel qui tombe de lui-même n'est pas remonté en boucle (le code TOTP ne vaut que 30 s) : il remonte à la prochaine commande passée par `run.sh`. Un échec au montage n'est jamais retenté seul.
-- Escouade ≥ 2.2.5 (profils, jokers, `limits.processes`).
+- Escouade ≥ 2.2.6 (profils, jokers, `limits.processes`).
 - Le VPN n'est pas transparent : seules les commandes passées par `run.sh` l'utilisent (voir l'issue #41 d'Escouade).
 - Le piège SSH : dans l'espace réseau, l'utilisateur est « root ».

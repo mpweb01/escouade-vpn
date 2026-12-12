@@ -170,7 +170,7 @@ dependencies = [
 
 [[package]]
 name = "escouade-plugin-vpn"
-version = "0.2.8"
+version = "0.2.9"
 dependencies = [
  "escouade-plugin-kit",
  "parking_lot",

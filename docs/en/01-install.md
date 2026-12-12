@@ -10,9 +10,9 @@ sudo apt install openvpn slirp4netns
 
 This is the only command that needs `sudo`, and only once. The plugin installs nothing itself and never asks for root.
 
-## 2. Escouade 2.2.5 or later
+## 2. Escouade 2.2.6 or later
 
-The plugin uses Escouade's **profiles**, command jokers and program limit, introduced in 2.2.5. On an older version it refuses to start with a clear message.
+The plugin uses Escouade's **profiles**, command jokers and program limit, introduced in 2.2.5, and requires 2.2.6: from that version on, Escouade's data folder is readable by you alone. On an older version it refuses to start with a clear message.
 
 ## 3. Load the plugin
 
@@ -42,7 +42,7 @@ Plugin page › **Settings** tab › **Add a profile…**. A profile is one VPN:
 
 Secrets go to the system keychain. **Without a keychain (WSL)**, the form says under each secret "Pas de trousseau système sur ce poste : le secret n'a pas été gardé", with a **"Keep in a file readable by you alone"** button (Escouade ≥ 2.2.28): click it under each secret, then **Save**. The secrets go to `~/.escouade/plugin-secrets.json` (mode 600); Settings › Plugins shows and removes them, and deleting the profile erases them.
 
-### Escouade 2.2.5 to 2.2.27 without a keychain: fallback files
+### Escouade 2.2.6 to 2.2.27 without a keychain: fallback files
 
 Those versions did not offer that button in a profile's form (fixed in 2.2.28, issue #37). The plugin then reads what Escouade did not keep from 600-mode files, which you create with:
 

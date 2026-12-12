@@ -9,7 +9,7 @@ Pour toi si un agent doit atteindre des serveurs derrière un VPN (SSH, HTTP, ba
 ## Ce qu'il faut
 
 - Linux ou WSL (Windows). Pas macOS : il faut les espaces réseau d'utilisateur de Linux.
-- Escouade 2.2.5 ou plus.
+- Escouade 2.2.6 ou plus.
 - Une fois, la commande `sudo apt install openvpn slirp4netns` (ou l'équivalent de ta distribution).
 - Le fichier `.ovpn` de ton VPN et ton identifiant (avec, si ton VPN le demande, la graine TOTP).
 
